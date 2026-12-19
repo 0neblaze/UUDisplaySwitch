@@ -132,7 +132,7 @@ git clone https://github.com/0neblaze/UUDisplaySwitch.git
 cd UUDisplaySwitch
 
 # 执行单元测试、go vet 静态检查、生成 COFF PE 资源并编译单文件产物
-pwsh -NoProfile -File .\build.ps1
+pwsh -NoProfile -File .\scripts\build.ps1   # 或运行: just build
 ```
 
 构建完成后，独立可执行文件输出于 `dist\UUDisplaySwitch.exe`。

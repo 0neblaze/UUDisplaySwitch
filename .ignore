@@ -1,0 +1,30 @@
+# >>> ai-repo-blueprint:base >>>
+# Hide tracked high-token lockfiles, minified bundles, and scratch dirs from rg/fd
+*.lock
+Cargo.lock
+uv.lock
+pixi.lock
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+bun.lock
+bun.lockb
+go.sum
+*.min.js
+*.min.css
+*.map
+*.csv
+*.tsv
+*.pdf
+.cache/
+dist/
+work/
+# <<< ai-repo-blueprint:base <<<
+
+# >>> ai-repo-blueprint:software >>>
+# Hide compiled artifacts & dependency bundles from agent searches
+build/
+target/
+coverage/
+node_modules/
+# <<< ai-repo-blueprint:software <<<

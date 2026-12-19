@@ -2,3 +2,58 @@ dist/
 work/
 *.syso
 *.user
+
+# >>> ai-repo-blueprint:base >>>
+# Local caches, SQL indexes, scratch work & quiet command logs
+.cache/
+work/
+*.log
+
+# Python bytecode
+__pycache__/
+*.pyc
+*.pyo
+
+# AI vendor state & forbidden scratch/plan docs
+.claude/
+.cursor/
+.codex/
+.gemini/
+.windsurf/
+.aider*
+CLAUDE.local.md
+AGENTS.override.md
+*PLAN*.md
+*AUDIT*.md
+*SCRATCH*.md
+
+# Cross-OS noise & platform binaries
+.DS_Store
+._*
+Thumbs.db
+*.dylib
+# <<< ai-repo-blueprint:base <<<
+
+# >>> ai-repo-blueprint:software >>>
+# Software build artifacts, dependencies & coverage
+dist/
+build/
+target/
+out/
+node_modules/
+.venv/
+venv/
+coverage/
+.next/
+.nuxt/
+.turbo/
+.wrangler/
+DerivedData/
+.build/
+Pods/
+.gradle/
+*.exe
+*.dll
+*.so
+*.o
+# <<< ai-repo-blueprint:software <<<

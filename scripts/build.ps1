@@ -1,5 +1,8 @@
-param([string]$Destination = (Join-Path $PSScriptRoot 'dist\UUDisplaySwitch.exe'))
+param([string]$Destination = (Join-Path (Split-Path -Parent $PSScriptRoot) 'dist\UUDisplaySwitch.exe'))
 $ErrorActionPreference = 'Stop'
+
+$repoRoot = Split-Path -Parent $PSScriptRoot
+$cmdDir = Join-Path $repoRoot 'cmd\uudisplayswitch'
 
 $go = (Get-Command go -ErrorAction SilentlyContinue).Source
 if (-not $go) { $go = Join-Path $env:ProgramFiles 'Go\bin\go.exe' }
@@ -14,10 +17,10 @@ if ($Destination.EndsWith('.exe', [StringComparison]::OrdinalIgnoreCase)) {
     $outExe = Join-Path $outDir 'UUDisplaySwitch.exe'
 }
 
-$sysoPath = Join-Path $PSScriptRoot 'rsrc_windows_amd64.syso'
+$sysoPath = Join-Path $cmdDir 'rsrc_windows_amd64.syso'
 $hadCgoEnv = Test-Path Env:CGO_ENABLED
 $prevCgoEnabled = $env:CGO_ENABLED
-Push-Location $PSScriptRoot
+Push-Location $repoRoot
 try {
     $env:CGO_ENABLED = '0'
 
@@ -27,16 +30,16 @@ try {
     & $go vet ./...
     if ($LASTEXITCODE -ne 0) { throw 'Go vet analysis failed.' }
 
-    $defaultDist = Join-Path $PSScriptRoot 'dist'
+    $defaultDist = Join-Path $repoRoot 'dist'
     if ($outDir -eq $defaultDist -and (Test-Path -LiteralPath $defaultDist)) {
         Remove-Item -LiteralPath $defaultDist -Recurse -Force
     }
     New-Item -ItemType Directory -Path $outDir -Force | Out-Null
 
-    & $go run ./internal/genrsrc -ico app.ico -manifest app.manifest -o $sysoPath
+    & $go run ./internal/genrsrc -ico (Join-Path $cmdDir 'app.ico') -manifest (Join-Path $cmdDir 'app.manifest') -o $sysoPath
     if ($LASTEXITCODE -ne 0) { throw 'PE resource (.syso) generation failed.' }
 
-    & $go build -trimpath -ldflags '-s -w -H windowsgui' -o $outExe .
+    & $go build -trimpath -ldflags '-s -w -H windowsgui' -o $outExe ./cmd/uudisplayswitch
     if ($LASTEXITCODE -ne 0) { throw 'Go build failed.' }
 
     if (-not (Test-Path -LiteralPath $outExe)) {
